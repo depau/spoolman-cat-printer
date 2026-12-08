@@ -1,10 +1,16 @@
 import * as htmlToImage from 'html-to-image';
 import {parse as marked} from 'marked';
-import type {LabelProfile, PrinterProfile, DitheringAlgorithm} from '@/types/profiles';
+import type {LabelProfile, PrinterProfile, DitheringAlgorithm, QrContentMode} from '@/types/profiles';
 import type {ISpool} from '@/types/spoolman';
 import {buildTemplateContext, renderTemplate} from '@/lib/templateEngine';
 import {renderQrToCanvas} from '@/lib/qrGenerator';
 import {mmToPx} from '@/lib/utils';
+
+export const QR_TEMPLATE_PRESETS: Record<QrContentMode, string> = {
+  'spoolman-id': 'web+spoolman:s-{{id}}',
+  'web-url': '{{spoolman_host}}/spool/show/{{id}}',
+  'custom': '',
+};
 
 export interface RenderedLabel {
   bitmap: Uint8Array;
@@ -261,7 +267,9 @@ export async function buildLabelHtmlDoc(
   if (label.layout === 'text-only') {
     bodyHtml = `<div>${htmlContent}</div>`;
   } else {
-    const qrContent = renderTemplate(label.qrContentTemplate, context);
+    // Presets resolve at render time so stored profiles pick up preset fixes.
+    const qrTemplate = label.qrContentMode === 'custom' ? label.qrContentTemplate : QR_TEMPLATE_PRESETS[label.qrContentMode];
+    const qrContent = renderTemplate(qrTemplate, context);
     const {canvas: qrCanvas} = await renderQrToCanvas(qrContent, label.qrScaleFactor);
     const qrDataUrl = qrCanvas.toDataURL('image/png');
     const flexDir = label.layout === 'qr-top-text-bottom' ? 'column' : 'row';

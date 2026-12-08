@@ -38,7 +38,7 @@ function makeDefaultLabelProfile(): LabelProfile {
     ditheringThreshold: 128,
     easyVerticalAlign: 'center',
     qrContentMode: 'web-url',
-    qrContentTemplate: '{{spoolman_host}}/spool/{{id}}',
+    qrContentTemplate: '{{spoolman_host}}/spool/show/{{id}}',
     borderWidthPx: 0,
     borderColor: '#000000',
     columnGapMm: 2,

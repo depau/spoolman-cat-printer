@@ -20,7 +20,7 @@ import type {
 } from '@/types/profiles';
 import type {ISpool} from '@/types/spoolman';
 import {generateId} from '@/lib/utils';
-import {generateEasyCss} from '@/lib/labelRenderer';
+import {generateEasyCss, QR_TEMPLATE_PRESETS} from '@/lib/labelRenderer';
 import {LabelPreview, PreviewModeToggle} from '@/components/LabelPreview';
 import type {LabelPreviewMode} from '@/components/LabelPreview';
 import {Button} from '@/components/ui/button';
@@ -83,12 +83,6 @@ const TEMPLATE_FIELDS = [
     ]
   },
 ];
-
-const QR_TEMPLATE_PRESETS: Record<QrContentMode, string> = {
-  'spoolman-id': 'web+spoolman:s-{{id}}',
-  'web-url': '{{spoolman_host}}/spool/{{id}}',
-  'custom': '',
-};
 
 // ── Synthetic preview spool ───────────────────────────────────────────────────
 

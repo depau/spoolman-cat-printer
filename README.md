@@ -140,7 +140,7 @@ The QR content field is also a Handlebars template. The default
 can substitute a full URL, e.g.:
 
 ```
-{{spoolman_host}}/spool/{{id}}
+{{spoolman_host}}/spool/show/{{id}}
 ```
 
 ## Label profile options
